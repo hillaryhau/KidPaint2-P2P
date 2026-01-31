@@ -1,0 +1,84 @@
+# KidPaint2: Peer-to-Peer Collaborative Drawing App
+
+## Overview
+KidPaint2 is an enhanced version of a simple paint application designed for kids. The core functionality allows multiple users to collaboratively draw on shared canvases over a local network using a peer-to-peer (P2P) architecture. Users can create or join "studios" (separate drawing sessions), synchronize sketches in real-time, chat with others in the same studio, and utilize additional tools for an engaging experience.
+
+The KidPaint app in this project builds network features for multi-user collaboration, including UDP broadcasting for studio discovery and TCP connections for data synchronization. It supports differential updates for efficient drawing synchronization and confines interactions to specific studios, enabling isolated group collaborations on the same local subnet.
+
+## My Contributions (Networking Lead)
+
+**hillaryhau** focused on implementing the **Peer-to-Peer (P2P) networking core** (from the COMP3015 Data Communications and Networking 2025-26 project guidelines), which is the most advanced option and enables decentralized, serverless collaboration across multiple "studios" on a local network.
+
+Key responsibilities included:
+- UDP broadcasting for automatic studio discovery (no manual IP/port entry needed)
+- TCP connection management for real-time synchronization of differential drawing updates, chat messages, and canvas operations
+- Studio isolation logic to ensure updates, messages, and actions stay within the selected session
+- Hybrid host behavior: When creating a new studio, the app runs as both server and client; when joining, it acts as a pure client
+
+This implementation follows the project spec: combining server/client code into one app (`KidPaint.java`), using UDP for discovery replies (studio name, IP, port), and TCP only for efficient peer-to-peer data transfer (no central server dependency).
+
+I vibe-coded the networking parts by copying/pasting initial code snippets from **Grok** (built by xAI), but I deeply understood the P2P mechanisms (e.g., UDP discovery, TCP syncing, hybrid models) to debug, customize, and integrate them effectively. This process boosted my AI literacy in using LLMs for technical reasoning, design, and problem-solving in Java socket programming.
+
+Huge thanks to **[woopakyi](https://github.com/woopakyi)** for collaborating on this project—handling the UI enhancements, tool palette, emoji/sticker system, admin controls, save/load features, and overall app polish!
+
+(Other team members contributed to testing, documentation, and video demo.)
+
+## Screenshots
+
+- **Studio Selection**:
+  - ![Studio Selection](images/studio-selection.png)
+
+- **Tool Selection**:
+  - ![Tool Selection](images/tool-selection.png)
+
+- **Colour Palette**:
+  - ![Colour Palette](images/colour-palette.png)
+
+- **Emojis/Stickers**:
+  - ![Emojis](images/emojis.png)
+
+- **Admin Control**:
+  - ![Admin Control](images/admin-control.png)
+
+
+## Key Features
+### Core Networking (Peer-to-Peer Approach)
+- **Studio Creation and Joining**: Users can create new studios or join existing ones discovered via UDP broadcasting.
+- **Real-Time Synchronization**: Drawing updates, chat messages, and canvas changes are broadcast only to users in the same studio.
+- **No Central Server Dependency**: Each studio host acts as a server-client hybrid, handling connections and data transmission among peers.
+- **Save/Load Functionality**: Save sketches to local files or load previous ones, with changes synchronized across the studio.
+
+### Additional Features
+- **Save Button**: Save the drawing layer as a KPB file.
+- **Clear Button**: Reset the entire canvas for all users in the studio, with an automatic chat notification (e.g., "[User] cleared the board").
+- **Emojis and Stickers Support**: Send emojis or stickers in the chat for expressive communication.
+- **Extended Colour Palette**: Access additional colors via a "More" button, customizable in HSB, RGB, or Hex formats.
+- **Admin Control**: Studio creators (admins) can view participant lists and kick disruptive users.
+
+
+## Technologies Used
+- **Language**: Java
+- **IDE**: IntelliJ
+- **Networking**: UDP for discovery, TCP for data transfer
+
+
+## How to Run
+1. **Prerequisites**: Ensure all devices are on the same local subnet. Java Runtime Environment (JRE) is required.
+2. **Launch the Application**:
+   - Clone `KidPaint2` on multiple computers and open the file with SDK 1.8.
+   - Run `KidPaint.java` which is located in `KidPaint2/scr/KidPaint.java`
+   - Choose to join an existing studio (select from discovered list and click "Join Selected") or create a new one.
+3. **Drawing and Collaboration**:
+   - Select tools (pen, bucket, eraser, rectangle) from the dropdown.
+   - Draw on the canvas; changes sync in real-time.
+   - Use the chat box for messages, emojis, or stickers.
+   - Admins: Click the blue admin name text to manage users.
+4. **Save/Load**:
+   - Click "Save" to store the sketch locally.
+   - Click "Load" to upload a saved file, syncing it to the studio.
+
+**Note**: The app does not require manual IP/port input; discovery is automatic via UDP.
+
+
+## Acknowledgments
+Based on the original KidPaint app provided for the COMP3015 course. Thanks to the course instructors for the project guidelines.
